@@ -221,7 +221,7 @@ def build_dataframe(places: list[dict], us_only: bool) -> pd.DataFrame:
 # UI
 # ---------------------------------------------------------------------------
 
-st.title("📍 National Brand Location List Generator")
+st.title("National Brand Location Search")
 st.markdown(
     "Searches the entire US using a **nationwide grid** — including rural areas — "
     "with automatic subdivision of dense markets."
@@ -229,7 +229,14 @@ st.markdown(
 
 st.divider()
 
-api_key    = st.text_input("🔑 Google Maps API Key", type="password", placeholder="Paste your API key…")
+# Load API key from environment variable (Render) or Streamlit secrets (Streamlit Cloud)
+import os
+_api_key_env = os.environ.get("GOOGLE_MAPS_API_KEY") or st.secrets.get("GOOGLE_MAPS_API_KEY", "")
+if _api_key_env:
+    api_key = _api_key_env
+else:
+    api_key = st.text_input("🔑 Google Maps API Key", type="password", placeholder="Paste your API key…")
+
 brand_name = st.text_input("🏪 Brand Name", placeholder="e.g. Taco Bell, Walmart, IKEA…")
 
 col1, col2 = st.columns(2)
