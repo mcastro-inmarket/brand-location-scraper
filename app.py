@@ -38,9 +38,9 @@ AK_LON    = (-168.0, -130.0)
 HI_LAT    = (18.9, 22.2)
 HI_LON    = (-160.3, -154.8)
 
-GRID_STEP_DEG  = 1.0
-SEARCH_RADIUS_M = 60_000
-MAX_WORKERS    = 10
+GRID_STEP_DEG   = 2.5      # ~175 miles — ~200 points total, much faster
+SEARCH_RADIUS_M = 140_000  # 140 km radius to match larger grid spacing
+MAX_WORKERS     = 20       # more parallelism to compensate
 TEXT_SEARCH_URL = "https://maps.googleapis.com/maps/api/place/textsearch/json"
 
 
